@@ -1,12 +1,349 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Horizon Web Studio</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="en" data-theme="silver">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Horizon 3D — Premium Website Studio</title>
+  <meta name="description" content="Horizon 3D builds fast, secure, professional websites and immersive 3D web experiences. Packages from USD 71." />
+  <meta name="theme-color" content="#080809" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>html,body{background:#080809;color:#fafaf9}</style>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <noscript><p style="padding:24px;font-family:sans-serif">Horizon 3D needs JavaScript for its 3D hero and pricing. Contact: hussainmugal10@gmail.com</p></noscript>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- NAVBAR -->
+  <header class="nav" id="nav">
+    <nav class="nav-bar" aria-label="Primary Navigation">
+      <a class="brand" href="#top" aria-label="Horizon 3D home">
+        <span class="brand-mark" aria-hidden="true"><span class="bm-ring"></span><span class="bm-core"></span></span>
+        <span class="brand-text">
+          <span class="brand-name">HORIZON</span>
+          <span class="brand-sub">3D STUDIO</span>
+        </span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">Studio</a>
+        <a href="#services">Capabilities</a>
+        <a href="#projects">Portfolio</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#approach">Approach</a>
+        <a href="#contact">Inquiry</a>
+      </div>
+      <div class="nav-actions">
+        <button type="button" class="theme-btn" id="themeBtn" aria-label="Switch to orange mode" title="Orange mode">
+          <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+        </button>
+        <a class="btn-cta-small" href="#pricing">Website Packages</a>
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path id="menuIcon" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <a href="#about">Studio</a>
+      <a href="#services">Capabilities</a>
+      <a href="#projects">Portfolio</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#approach">Approach</a>
+      <a href="#contact">Inquiry</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top" aria-label="Horizon 3D Hero">
+      <div class="hero-sticky">
+        <div class="hero-bh" id="bhWrap" aria-hidden="true">
+          <canvas id="bhCanvas"></canvas>
+          <div class="bh-fallback" id="bhFallback" hidden></div>
+        </div>
+        <div class="hero-scrim" aria-hidden="true"></div>
+
+        <div class="dive-gauge" id="diveGauge" aria-hidden="true">
+          <div class="dg-ticks" id="dgTicks"></div>
+          <div class="dg-marker" id="dgMarker">
+            <span class="dg-line"></span>
+            <span class="dg-text">
+              <span class="dg-label">Distance to horizon</span>
+              <span class="dg-value" id="dgValue">r = 20.00 r<sub>s</sub></span>
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-content" id="heroContent">
+          <div class="hero-top">
+            <h1 class="hero-title hero-title-left">Digital craft.</h1>
+          </div>
+          <div class="hero-bottom">
+            <div class="hero-left">
+              <p class="hero-lede">Horizon 3D — modern websites and immersive 3D web experiences that help ambitious businesses stand out, connect and grow.</p>
+              <div class="hero-buttons">
+                <a class="btn-primary" href="#pricing">Explore packages <span aria-hidden="true">↗</span></a>
+                <a class="btn-ghost" href="#contact">Start a project <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+            <h1 class="hero-title hero-title-right">Beyond ordinary.</h1>
+          </div>
+        </div>
+
+        <div class="horizon-reveal" id="horizonReveal">
+          <span class="eyebrow">SINGULARITY REACHED · HORIZON 3D</span>
+          <h2>WE BUILD DIGITAL EXPERIENCES BEYOND ORDINARY.</h2>
+          <p>Horizon 3D partners with modern businesses to architect high-impact websites, conversion-focused landing pages and AI-accelerated digital products.</p>
+          <a class="btn-outline" href="#pricing">View USD Packages ↓</a>
+        </div>
+
+        <button type="button" class="scroll-cue" id="scrollCue">
+          <span class="sc-label">Scroll to cross the horizon</span>
+          <span class="sc-track" aria-hidden="true"><span class="sc-dot"></span></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 01 STUDIO -->
+    <section class="section" id="about">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">01 // THE STUDIO</span>
+          <h2 class="section-title">BEYOND THE ORDINARY.</h2>
+        </div>
+        <div class="head-meta">
+          <span class="pulse-pill"><span class="pulse-dot"></span><span id="agentText"></span></span>
+          <span class="tag-pill">FOUNDED BY HUSSAIN · EST. 2026</span>
+        </div>
+      </div>
+      <div class="studio-grid">
+        <div class="studio-copy">
+          <p class="lead">Horizon 3D is a dedicated digital studio founded by <strong>Hussain</strong>, built on the belief that every modern business deserves a web presence that feels unmistakable, fast and deeply intentional.</p>
+          <p class="muted">We combine disciplined front-end engineering with expressive visual design and modern AI-assisted workflows — turning complex ideas into responsive, accessible and conversion-ready websites without bloated templates.</p>
+        </div>
+        <div class="telemetry card">
+          <div class="tel-head">
+            <span>STUDIO TELEMETRY</span>
+            <span class="live-text"><span class="pulse-dot"></span>ACCEPTING 2026 PROJECTS</span>
+          </div>
+          <div class="tel-row"><div><strong>Tailored Code</strong><small>Bespoke architecture — zero cookie-cutter templates</small></div><span class="metric">100%</span></div>
+          <div class="tel-row"><div><strong>Client Works</strong><small>Production web platforms shipped &amp; live</small></div><span class="metric">02+</span></div>
+          <div class="tel-row"><div><strong>Precision Focus</strong><small>Dedicated craftsmanship from brief to launch</small></div><span class="metric">24/7</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 CAPABILITIES -->
+    <section class="section" id="services">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">02 // CAPABILITIES</span>
+          <h2 class="section-title">PREMIUM SERVICES.</h2>
+        </div>
+      </div>
+      <div class="grid-2">
+        <article class="card lift">
+          <div class="card-top"><span class="num">01</span><span class="chip">Clean &amp; Reliable</span></div>
+          <h3>Simple Professional Website</h3>
+          <p class="muted">Fast, responsive multi-section business sites built for clarity, SEO readiness and everyday reliability.</p>
+        </article>
+        <article class="card lift">
+          <div class="card-top"><span class="num">02</span><span class="chip">Fluid Motion</span></div>
+          <h3>Standard Smooth Animation</h3>
+          <p class="muted">Polished scroll transitions, interactive states and high-craft UI details tailored for modern brands.</p>
+        </article>
+        <article class="card lift">
+          <div class="card-top"><span class="num">03</span><span class="chip">Interactive Depth</span></div>
+          <h3>3D Animated Website</h3>
+          <p class="muted">WebGL shaders, depth-driven motion and signature visual storytelling that make your brand unmistakable.</p>
+        </article>
+        <article class="card lift">
+          <div class="card-top"><span class="num">04</span><span class="chip">Ongoing Care</span></div>
+          <h3>Website Maintenance &amp; Improvements</h3>
+          <p class="muted">Continuous UI refinements, speed optimization, accessibility upgrades and reliable technical care.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03 PORTFOLIO -->
+    <section class="section" id="projects">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">03 // PORTFOLIO</span>
+          <h2 class="section-title">SELECTED WORK.</h2>
+        </div>
+        <span class="small-mono muted">PRODUCTION DEPLOYMENTS · LIVE &amp; VERIFIED</span>
+      </div>
+      <div class="grid-2 big">
+        <article class="card project">
+          <div class="card-top"><span class="num">01 / 02</span><span class="live-text">● LIVE</span></div>
+          <h3>Classic Garden</h3>
+          <p class="muted">Landscaping &amp; outdoor architecture. A modern garden business website with curated transformations, service packages, galleries and consultation booking.</p>
+          <div class="tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Responsive</span></div>
+          <div class="project-links">
+            <a class="btn-primary sm" href="https://hussainmughal27.github.io/Classic-Garden/" target="_blank" rel="noopener noreferrer">Live Website ↗</a>
+            <a class="btn-ghost sm" href="https://github.com/Hussainmughal27/Classic-Garden" target="_blank" rel="noopener noreferrer">GitHub Source ↗</a>
+          </div>
+        </article>
+        <article class="card project">
+          <div class="card-top"><span class="num">02 / 02</span><span class="live-text">● LIVE</span></div>
+          <h3>Ahmed Homeopathic Pharmacy</h3>
+          <p class="muted">Healthcare &amp; natural medicine. A professional pharmacy website designed with clarity, trust and accessibility — treatment categories, patient guidance and inquiry channels.</p>
+          <div class="tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Accessible</span></div>
+          <div class="project-links">
+            <a class="btn-primary sm" href="https://hussainmughal27.github.io/ahmed-pharmacy/" target="_blank" rel="noopener noreferrer">Live Website ↗</a>
+            <a class="btn-ghost sm" href="https://github.com/Hussainmughal27/ahmed-pharmacy/" target="_blank" rel="noopener noreferrer">GitHub Source ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04 APPROACH -->
+    <section class="section" id="approach">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">04 // METHODOLOGY</span>
+          <h2 class="section-title">OUR APPROACH.</h2>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="card step"><span class="num">01</span><h3>DISCOVER</h3><p class="muted">Understand the business and its goals.</p></div>
+        <div class="card step"><span class="num">02</span><h3>DESIGN</h3><p class="muted">Plan the layout and user experience.</p></div>
+        <div class="card step"><span class="num">03</span><h3>DEVELOP</h3><p class="muted">Build responsive, functional websites.</p></div>
+        <div class="card step"><span class="num">04</span><h3>DELIVER</h3><p class="muted">Test, refine and publish the website.</p></div>
+      </div>
+
+      <div class="route card" id="routeFlow" role="img" aria-label="Project inputs routed through Horizon Core to specialised disciplines">
+        <svg class="route-svg" viewBox="0 0 560 440" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <defs>
+            <radialGradient id="coreGlow">
+              <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.16" />
+              <stop offset="100%" stop-color="var(--accent)" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <circle cx="262" cy="220" r="80" fill="url(#coreGlow)" />
+          <g id="routePaths"></g>
+          <g id="routeDots"></g>
+        </svg>
+        <div class="route-core" aria-hidden="true"><span class="rc-ring"></span><span class="rc-hole"></span></div>
+        <div class="route-nodes" id="routeNodes"></div>
+        <div class="route-status">
+          <span class="live-dot"></span>
+          <span id="buildCount">1,420 BUILDS ROUTED</span>
+        </div>
+        <div class="route-log" aria-live="polite">
+          <span id="routeLog">awaiting incoming project specification</span>
+          <span class="hide-sm accent">click a source to dispatch</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04B PRICING (USD) -->
+    <section class="section" id="pricing">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">04B // WEBSITE PACKAGES</span>
+          <h2 class="section-title">WEBSITE PACKAGES.</h2>
+        </div>
+        <div class="seg" role="group" aria-label="Package rate mode">
+          <button type="button" id="rateStd" class="seg-btn" aria-pressed="false">Standard Rate</button>
+          <button type="button" id="rateBundle" class="seg-btn on" aria-pressed="true">
+            <span>Bundle Offer</span><span class="save-badge">SAVE 20%</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid-3" id="plans"></div>
+
+      <div class="card includes">
+        <div class="eyebrow">EVERY PROJECT INCLUDES</div>
+        <div class="includes-grid">
+          <div>— Free website launch assistance</div>
+          <div>— Social media links integration</div>
+          <div>— Google Maps integration</div>
+          <div>— Basic website security setup</div>
+          <div>— Website handover and guidance</div>
+        </div>
+        <p class="muted small">Domain, hosting, premium third-party services, e-commerce functionality and additional pages are quoted separately unless explicitly included in your proposal. Prices are shown in US dollars (USD) and are fixed-price, one-time packages with no subscriptions.</p>
+      </div>
+
+      <div class="card terms">
+        <button type="button" class="terms-btn" id="termsBtn" aria-expanded="false" aria-controls="termsList">
+          <span class="eyebrow">PROJECT TERMS &amp; CONDITIONS</span>
+          <span class="muted small" id="termsToggle">View +</span>
+        </button>
+        <ul class="terms-list" id="termsList" hidden>
+          <li>50% advance payment to begin the project.</li>
+          <li>Remaining 50% payment before final website launch.</li>
+          <li>Clients provide website content, text and images unless content creation is separately agreed.</li>
+          <li>Additional pages and features are charged separately.</li>
+          <li>Revision limits depend on the selected package.</li>
+          <li>Domain and hosting are not included unless specified.</li>
+          <li>Post-launch support covers minor fixes, not new features or major redesigns.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 05 INQUIRY -->
+    <section class="section contact" id="contact">
+      <canvas id="threadCanvas" aria-hidden="true"></canvas>
+      <div class="contact-scrim" aria-hidden="true"></div>
+      <div class="contact-inner">
+        <div class="contact-head">
+          <span class="eyebrow">05 // INQUIRY</span>
+          <h2 class="section-title">LET'S CREATE SOMETHING EXTRAORDINARY.</h2>
+          <p class="muted">Have an idea? Let's turn it into a digital experience. Reach out directly or send a brief below.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="channels">
+            <a class="card channel" href="mailto:hussainmugal10@gmail.com">
+              <div><span class="eyebrow">EMAIL · Direct studio inbox</span><strong>hussainmugal10@gmail.com</strong></div><span class="accent">↗</span>
+            </a>
+            <a class="card channel" href="https://wa.me/923411044227" target="_blank" rel="noopener noreferrer">
+              <div><span class="eyebrow">WHATSAPP · Fast consultation chat</span><strong>+92 341 1044227</strong></div><span class="accent">↗</span>
+            </a>
+            <a class="card channel" href="https://github.com/Hussainmughal27" target="_blank" rel="noopener noreferrer">
+              <div><span class="eyebrow">GITHUB · Open-source &amp; client repositories</span><strong>github.com/Hussainmughal27</strong></div><span class="accent">↗</span>
+            </a>
+          </div>
+
+          <form class="card form" id="inquiryForm" novalidate>
+            <div class="form-row">
+              <label><span class="eyebrow">YOUR NAME</span><input id="fName" type="text" placeholder="e.g. Ali Raza" required autocomplete="name" /></label>
+              <label><span class="eyebrow">EMAIL ADDRESS</span><input id="fEmail" type="email" placeholder="you@company.com" required autocomplete="email" /></label>
+            </div>
+            <label><span class="eyebrow">SELECTED PACKAGE / SERVICE</span><input id="fService" type="text" value="Professional" /></label>
+            <label><span class="eyebrow">PROJECT DETAILS</span><textarea id="fMessage" rows="4" placeholder="Tell Hussain about your business, goals and timeline..." required></textarea></label>
+            <div class="form-actions">
+              <button type="submit" class="btn-submit">Send Project Inquiry →</button>
+              <span class="form-status" id="formStatus" role="status"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <div class="brand-name">HORIZON 3D</div>
+        <div class="small-mono muted">© 2026 Horizon 3D. Founded by Hussain. All rights reserved.</div>
+      </div>
+      <nav class="footer-links">
+        <a href="#about">Studio</a>
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#approach">Approach</a>
+        <a href="#pricing">Packages</a>
+        <a class="accent" href="mailto:hussainmugal10@gmail.com">hussainmugal10@gmail.com</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
 </html>
