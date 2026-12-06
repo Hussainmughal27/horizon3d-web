@@ -456,19 +456,29 @@ void main(){
      ============================================================ */
   function setupNav() {
     const nav = $("#nav");
-    let last = window.scrollY, travel = 0, ticking = false;
+    let last = window.scrollY, travel = 0, ticking = false, lastH = window.innerHeight;
+    const HIDE_AFTER = 70;   // px of deliberate downward scroll before hiding
+    const SHOW_AFTER = 40;   // px of deliberate upward scroll before showing
 
     const check = () => {
       ticking = false;
       const y = window.scrollY;
       nav.classList.toggle("scrolled", y > 40);
+      const heroEnd = ($(".hero") ? $(".hero").offsetHeight - window.innerHeight : 0);
       const d = y - last;
       last = y;
-      if (y < 24 || !$("#mobileMenu").hidden) { travel = 0; nav.classList.remove("is-hidden"); return; }
-      if ((d > 0) !== (travel > 0)) travel = 0;
+
+      // Browser toolbar showing/hiding on phones changes the viewport height: ignore that jitter
+      if (window.innerHeight !== lastH) { lastH = window.innerHeight; travel = 0; return; }
+
+      // Inside the home/hero section, or menu open: banner always visible
+      if (y < Math.max(24, heroEnd) || !$("#mobileMenu").hidden) { travel = 0; nav.classList.remove("is-hidden"); return; }
+
+      if (Math.abs(d) < 2) return;               // ignore tiny jitter, do nothing while idle
+      if ((d > 0) !== (travel > 0)) travel = 0;  // direction changed: restart the count
       travel += d;
-      if (travel > 6) nav.classList.add("is-hidden");
-      else if (travel < -8) nav.classList.remove("is-hidden");
+      if (travel > HIDE_AFTER) nav.classList.add("is-hidden");
+      else if (travel < -SHOW_AFTER) nav.classList.remove("is-hidden");
     };
     window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(check); } }, { passive: true });
     nav.addEventListener("focusin", () => nav.classList.remove("is-hidden"));
